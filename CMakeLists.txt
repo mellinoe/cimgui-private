@@ -21,6 +21,13 @@ file(GLOB IMGUI_SOURCES
 	${TABLES_SOURCE}
 )
 
+set(CIMGUIZMO_ROOT ${CMAKE_CURRENT_SOURCE_DIR}/../cimguizmo)
+
+file(GLOB CIMGUIZMO_SOURCES
+    ${CIMGUIZMO_ROOT}/*.cpp
+    ${CIMGUIZMO_ROOT}/ImGuizmo/*.cpp
+)
+
 set(IMGUI_STATIC "no" CACHE STRING "Build as a static library")
 set(IMGUI_FREETYPE "no" CACHE STRING "Build with freetype library")
 set(IMGUI_LIBRARIES )
@@ -32,11 +39,14 @@ if(IMGUI_FREETYPE)
 	list(APPEND IMGUI_SOURCES imgui/misc/freetype/imgui_freetype.cpp)
 endif(IMGUI_FREETYPE)
 
+set(COMBINED_SOURCES ${IMGUI_SOURCES})
+list(APPEND COMBINED_SOURCES ${CIMGUIZMO_SOURCES})
+
 #add library and link
 if (IMGUI_STATIC)
-    add_library(cimgui STATIC ${IMGUI_SOURCES})
+    add_library(cimgui STATIC ${COMBINED_SOURCES})
 else (IMGUI_STATIC)
-    add_library(cimgui SHARED ${IMGUI_SOURCES})
+    add_library(cimgui SHARED ${COMBINED_SOURCES})
 endif (IMGUI_STATIC)
 
 if(IMGUI_FREETYPE)
